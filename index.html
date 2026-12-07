@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pack for a fictional alpine expedition. Your gear determines what you can recover when the weather closes in.">
+  <meta name="theme-color" content="#111c24">
+  <title>Turnaround Line</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="masthead layout">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div><strong>TURNAROUND LINE</strong><span>BOREAL RANGE FIELD OFFICE</span></div>
+    </div>
+    <p id="stage-number" class="mono stage-number">01 / 05</p>
+  </header>
+
+  <main id="experience" class="layout">
+    <div class="expedition">
+      <div class="scenes">
+        <section id="stage-1" class="scene hero" aria-labelledby="camp-title">
+          <img class="hero-image" src="images/base-camp.jpg" alt="A red tent beneath sunlit snowy peaks" width="1800" height="1050">
+          <div class="hero-copy">
+            <p class="kicker"><span class="status-dot"></span> Base camp · 06:20</p>
+            <h1 id="camp-title" tabindex="-1">Turnaround<br>Line<span>.</span></h1>
+            <p>Relay 04 has gone quiet. Pack for the climb and bring back whatever record you can.</p>
+            <button id="open-pack" type="button" class="button primary">Open the pack</button>
+          </div>
+          <p class="image-label mono">BASE CAMP / BOREAL RANGE</p>
+        </section>
+
+        <section id="stage-2" class="scene card hide" aria-labelledby="pack-title">
+          <div class="scene-image packing-image">
+            <img src="images/gear.jpg" alt="A blue backpack and gear on a mountain ledge" width="1400" height="1082">
+          </div>
+          <div class="scene-body">
+            <p class="kicker">Supply tent · 06:35</p>
+            <h2 id="pack-title" tabindex="-1">Pack for the climb.</h2>
+            <p>Your standard kit is ready. Choose what fits in the five extra slots.</p>
+            <div class="meter-line"><span>Pack capacity</span><output id="pack-count">0 / 5 slots</output></div>
+            <div class="meter-track" aria-hidden="true"><span id="pack-bar"></span></div>
+            <div class="gear-grid" aria-label="Optional gear">
+              <button class="gear" id="gear-0" type="button" aria-pressed="false">
+                <span><strong>Paper chart</strong><small>Works when the screen goes dark.</small></span>
+                <span class="gear-tag">2 slots <b id="gear-state-0">Add</b></span>
+              </button>
+              <button class="gear" id="gear-1" type="button" aria-pressed="false">
+                <span><strong>Spare battery</strong><small>Powers the portable receiver.</small></span>
+                <span class="gear-tag">3 slots <b id="gear-state-1">Add</b></span>
+              </button>
+              <button class="gear" id="gear-2" type="button" aria-pressed="false">
+                <span><strong>Field camera</strong><small>Records what you see.</small></span>
+                <span class="gear-tag">2 slots <b id="gear-state-2">Add</b></span>
+              </button>
+              <button class="gear" id="gear-3" type="button" aria-pressed="false">
+                <span><strong>Field notebook</strong><small>Keeps a record in your own words.</small></span>
+                <span class="gear-tag">1 slot <b id="gear-state-3">Add</b></span>
+              </button>
+            </div>
+            <p id="pack-message" class="small-message" role="status"></p>
+            <button id="leave-camp" type="button" class="button primary">Leave for North Ridge</button>
+          </div>
+        </section>
+
+        <section id="stage-3" class="scene card hide" aria-labelledby="ridge-title">
+          <div class="scene-image wide-image">
+            <img src="images/ridge.jpg" alt="Climbers crossing a steep snowfield beneath rocky alpine peaks" width="1800" height="1200">
+          </div>
+          <div class="scene-body">
+            <p class="kicker">North Ridge · 08:10</p>
+            <h2 id="ridge-title" tabindex="-1">The weather turns.</h2>
+            <p>The ridge drops out of sight. A bank of snow is moving in between you and the relay.</p>
+            <p class="dispatch">“Relay Four, this is Boreal Field Office. Can you hear us?”</p>
+            <button id="enter-storm" type="button" class="button primary">Approach the pass</button>
+          </div>
+        </section>
+
+        <section id="stage-4" class="scene card hide" aria-labelledby="storm-title">
+          <div class="scene-image wide-image storm-image">
+            <img src="images/whiteout.jpg" alt="Cloud obscures a snowy glacier between dark mountain ridges" width="1800" height="1139">
+          </div>
+          <div class="scene-body">
+            <p class="kicker">Whiteout · 08:42</p>
+            <h2 id="storm-title" tabindex="-1">What can you still see?</h2>
+            <p>The relay disappears from the chart. Open what you packed and see what you can recover.</p>
+            <p id="empty-pack" class="small-message hide">You brought the standard kit. The team can still retrace the way to camp.</p>
+            <div class="actions gear-actions">
+              <button id="use-0" type="button" class="button secondary">Unfold the chart</button>
+              <button id="use-1" type="button" class="button secondary">Power the receiver</button>
+              <button id="use-2" type="button" class="button secondary">Take a field photo</button>
+              <button id="use-3" type="button" class="button secondary">Write a field note</button>
+            </div>
+            <ul class="findings hide" id="storm-findings" aria-live="polite">
+              <li id="clue-0" class="hide"><strong>Paper chart</strong> A service path around the ridge is still marked on the old sheet.</li>
+              <li id="clue-1" class="hide"><strong>Receiver log</strong> “Last transmission. Look for the relay beyond the bend.”</li>
+              <li id="clue-2" class="hide"><strong>Field photo</strong> You capture the last clear view of the cloud bank.</li>
+              <li id="clue-3" class="hide"><strong>Field note</strong> “08:42. Lost sight of the station. The team stopped together.”</li>
+            </ul>
+            <div class="actions decision">
+              <button id="retreat" type="button" class="button secondary">Turn back to camp</button>
+              <button id="continue" type="button" class="button primary hide">Follow the route to Relay 04</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="stage-5" class="scene card hide" aria-labelledby="report-title">
+          <div class="scene-image report-image">
+            <img id="report-photo" src="images/base-camp.jpg" alt="The red tent back at base camp">
+          </div>
+          <div class="scene-body">
+            <p class="kicker">Expedition log</p>
+            <h2 id="report-title" tabindex="-1"></h2>
+            <p id="report-summary"></p>
+            <dl class="report-record">
+              <div><dt>Outcome</dt><dd id="report-outcome"></dd></div>
+              <div><dt>Pack used</dt><dd id="report-load"></dd></div>
+              <div><dt>Evidence kept</dt><dd id="report-evidence"></dd></div>
+            </dl>
+            <button id="restart" type="button" class="button primary">Start a new expedition</button>
+          </div>
+        </section>
+      </div>
+
+      <aside class="map-panel" aria-labelledby="map-title">
+        <div class="map-header">
+          <div><p class="kicker">Field chart</p><h2 id="map-title">Boreal Range</h2></div>
+          <span id="map-weather" class="map-weather">CLEAR</span>
+        </div>
+        <div class="map-drawing">
+          <canvas id="route-map" width="480" height="350" aria-label="An illustrated route map with Base Camp, North Ridge, Whiteout Pass and Relay 04. The scene buttons perform the same actions as the marked locations.">
+            Use the buttons beside the map to move between locations.
+          </canvas>
+          <span class="place place-camp" aria-hidden="true">Base camp</span>
+          <span class="place place-ridge" aria-hidden="true">North Ridge</span>
+          <span class="place place-pass" aria-hidden="true">Whiteout Pass</span>
+          <span class="place place-relay" id="relay-label" aria-hidden="true">Relay 04</span>
+        </div>
+        <p id="map-instruction" class="map-instruction">Select the highlighted base camp to open your pack.</p>
+        <div class="map-legend" aria-label="Route legend"><span><i></i> Current position</span><span><i></i> Next action</span></div>
+      </aside>
+    </div>
+    <noscript><p class="notice">Enable JavaScript to play Turnaround Line.</p></noscript>
+  </main>
+</body>
+</html>
